@@ -1,0 +1,242 @@
+@charset "UTF-8";
+
+/* ===== 초기화 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background-color: #fafafa;
+}
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* 7장: 중앙 정렬 레이아웃 (width + margin: 0 auto) */
+.inner { width: 960px; margin: 0 auto; }
+
+/* ===== 헤더 ===== */
+header { background-color: #fff; border-bottom: 1px solid #ddd; }
+header .inner { overflow: hidden; padding: 16px 0; }   /* 7장: float 쓰면 부모에 overflow: hidden */
+.logo { float: left; font-size: 22px; line-height: 32px; }
+#gnb { float: left; margin-left: 40px; }
+#gnb ul { overflow: hidden; }
+#gnb li { float: left; margin-right: 24px; }
+#gnb a { line-height: 32px; }
+#gnb a:hover { color: #2b6cb0; }                         /* 5장: 반응 선택자 */
+
+.theme-btn, .menu-btn {
+    float: right;
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+    background-color: #fff;
+    cursor: pointer;
+}
+.menu-btn { display: none; margin-left: 8px; }
+
+/* ===== 공통 섹션 ===== */
+.section { padding: 80px 0; }
+.section-title { font-size: 28px; margin-bottom: 30px; }
+.section-title span {
+    display: block;
+    font-size: 14px;
+    color: #2b6cb0;
+    letter-spacing: 2px;
+}
+.sub-title { font-size: 20px; margin: 50px 0 16px; }
+
+/* ===== 소개 ===== */
+.intro {
+    padding: 120px 0;
+    color: #fff;
+    background: linear-gradient(135deg, #1a365d, #2b6cb0);   /* 6장: 그레이디언트 */
+}
+.intro .hello { font-size: 18px; opacity: 0.8; }
+.intro h2 { font-size: 36px; line-height: 1.4; margin: 10px 0 20px; }
+.intro .desc { width: 600px; opacity: 0.9; }
+.intro .btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 28px;
+    border: 2px solid #fff;
+    border-radius: 24px;
+}
+.intro .btn:hover { background-color: #fff; color: #1a365d; }
+
+/* ===== 관심 분야 카드 (7장: float 수평 정렬) ===== */
+.card-wrap { overflow: hidden; }
+.card {
+    float: left;
+    width: 31%;
+    margin-right: 3.5%;
+    padding: 28px;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);           /* 6장: 그림자 */
+}
+.card:last-child { margin-right: 0; }                     /* 5장: 구조 선택자 */
+.card .tag { font-size: 13px; color: #2b6cb0; }
+.card h3 { font-size: 20px; margin: 4px 0 10px; }
+.more-btn {
+    margin-top: 16px;
+    border: none;
+    background: none;
+    color: #2b6cb0;
+    font-size: 14px;
+    cursor: pointer;
+}
+.detail {
+    display: none;                                        /* JS로 열고 닫음 */
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #ccc;
+    font-size: 14px;
+    color: #555;
+}
+
+/* ===== 공부 기록 ===== */
+.study { background-color: #fff; }
+.tabs { margin-bottom: 24px; }
+.tab-btn {
+    padding: 8px 18px;
+    margin-right: 8px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background-color: #fff;
+    cursor: pointer;
+}
+.tab-btn:hover, .tab-btn.active { background-color: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+
+.study-list li {
+    margin-bottom: 10px;
+    padding: 16px 20px;
+    border-left: 4px solid #ccc;
+    background-color: #f7f7f7;
+}
+/* 5장: 속성 선택자로 언어별 색 구분 */
+.study-list li[data-lang="c"]      { border-left-color: #555; }
+.study-list li[data-lang="python"] { border-left-color: #3776ab; }
+.study-list li[data-lang="web"]    { border-left-color: #e44d26; }
+.study-list h4 { font-size: 16px; }
+/* 7장: 글자 생략 (한 줄 넘으면 …) */
+.study-list p {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    color: #666;
+}
+
+.skill-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.skill-table th, .skill-table td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+.skill-table th { background-color: #edf2f7; }
+.skill-table tr:nth-child(even) td { background-color: #fafafa; }   /* 5장: 구조 선택자 */
+
+/* ===== 로드맵 (6장: position) ===== */
+.roadmap li {
+    position: relative;
+    padding: 0 0 30px 30px;
+    border-left: 2px solid #2b6cb0;
+}
+.roadmap li:last-child { padding-bottom: 0; }
+.roadmap li::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #2b6cb0;
+    border-radius: 50%;
+    background-color: #fff;
+}
+.roadmap li.now::before { background-color: #2b6cb0; }
+.roadmap .when { font-weight: bold; color: #2b6cb0; }
+
+/* ===== 방명록 ===== */
+.guestbook { background-color: #fff; }
+.guest-wrap { overflow: hidden; }
+.guest-form { float: left; width: 48%; }
+.guest-list { float: right; width: 48%; }
+.guest-form label { display: block; margin-bottom: 6px; font-weight: bold; }
+.guest-form input, .guest-form textarea {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+}
+.guest-form textarea { height: 100px; resize: vertical; }
+.guest-form input:focus, .guest-form textarea:focus { outline: none; border-color: #2b6cb0; }  /* 5장: 상태 선택자 */
+.submit-btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2b6cb0;
+    color: #fff;
+    cursor: pointer;
+}
+.form-msg { margin-top: 10px; font-size: 14px; }
+.form-msg.error { color: #c53030; }
+.form-msg.success { color: #2f855a; }
+.guest-list li { margin-bottom: 10px; padding: 12px 16px; border-radius: 8px; background-color: #f7f7f7; }
+.guest-list p { font-size: 14px; }
+
+/* ===== 푸터 / 맨 위로 버튼 ===== */
+footer { padding: 30px 0; text-align: center; font-size: 14px; color: #777; background-color: #f0f0f0; }
+footer a { text-decoration: underline; }
+.top-btn {
+    display: none;                                        /* 스크롤하면 JS로 보여 줌 */
+    position: fixed;                                      /* 6장: 위치 속성 */
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: #2b6cb0;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== 다크 모드 (body에 dark 클래스가 붙으면 적용) ===== */
+body.dark { background-color: #1a202c; color: #e2e8f0; }
+body.dark header { background-color: #2d3748; border-color: #4a5568; }
+body.dark .study, body.dark .guestbook, body.dark .card { background-color: #2d3748; }
+body.dark .study-list li, body.dark .guest-list li,
+body.dark .skill-table th, body.dark .skill-table tr:nth-child(even) td { background-color: #4a5568; }
+body.dark .skill-table th, body.dark .skill-table td { border-color: #4a5568; }
+body.dark .theme-btn, body.dark .menu-btn, body.dark .tab-btn,
+body.dark .guest-form input, body.dark .guest-form textarea {
+    background-color: #4a5568; border-color: #718096; color: #e2e8f0;
+}
+body.dark .tab-btn.active { background-color: #2b6cb0; border-color: #2b6cb0; }
+body.dark .study-list p, body.dark .detail { color: #cbd5e0; }
+body.dark footer { background-color: #171923; color: #a0aec0; }
+
+/* ===== 8장: 반응형 웹 (미디어 쿼리) ===== */
+/* 태블릿 이하: 고정 너비 해제 */
+@media screen and (max-width: 959px) {
+    .inner { width: auto; padding: 0 20px; }
+    header .inner { padding: 16px 20px; }
+    .intro .desc { width: auto; }
+}
+/* 스마트폰: 메뉴 접기, 카드 세로로 쌓기 */
+@media screen and (max-width: 767px) {
+    .menu-btn { display: block; }
+    #gnb { display: none; float: none; clear: both; margin: 0; padding-top: 12px; }
+    #gnb.open { display: block; }
+    #gnb li { float: none; border-top: 1px solid #eee; }
+    #gnb a { display: block; padding: 8px 0; }
+
+    .section { padding: 60px 0; }
+    .intro { padding: 80px 0; }
+    .intro h2 { font-size: 26px; }
+    .card { float: none; width: 100%; margin: 0 0 16px 0; }
+    .guest-form, .guest-list { float: none; width: 100%; }
+    .guest-list { margin-top: 30px; }
+}

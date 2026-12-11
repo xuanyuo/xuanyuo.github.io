@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!--반응형 웹을 위한 viewport 설정 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정현우의 Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 4장: 구조화 태그 header / nav -->
+    <header id="top">
+        <div class="inner">
+            <h1 class="logo"><a href="#top">정현우의 Portfolio</a></h1>
+            <button type="button" id="menu-btn" class="menu-btn">메뉴</button>
+            <button type="button" id="theme-btn" class="theme-btn">다크 모드</button>
+            <nav id="gnb">
+                <ul>
+                    <li><a href="#intro">소개</a></li>
+                    <li><a href="#interest">관심 분야</a></li>
+                    <li><a href="#study">공부 기록</a></li>
+                    <li><a href="#roadmap">로드맵</a></li>
+                    <li><a href="#guestbook">방명록</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 소개 -->
+        <section id="intro" class="section intro">
+            <div class="inner">
+                <p class="hello" id="greeting">안녕하세요!</p>
+                <h2>하나에 꽂히면 끝까지 파고드는<br>컴퓨터소프트웨어학과 1학년 정현우입니다.</h2>
+                <p class="desc">
+                    C와 Python으로 프로그래밍을 시작했고, 이번 학기에는 웹 프로그래밍을 추가로 학습 중에 있습니다.
+                    이 사이트는 제가 무엇을 공부했고, 무엇을 하고싶은지 기록한 공간입니다.
+                </p>
+                <a href="#study" class="btn">공부 기록 보기</a>
+            </div>
+        </section>
+
+        <!-- 관심 분야 -->
+        <section id="interest" class="section">
+            <div class="inner">
+                <h2 class="section-title"><span>INTEREST</span>관심 분야</h2>
+                <div class="card-wrap">
+                    <div class="card">
+                        <p class="tag">Network · Cloud · IoT</p>
+                        <h3>사이버 보안</h3>
+                        <p>네트워크, 클라우드, IoT 환경을 지키는 보안 엔지니어가 되는 것이 목표입니다.</p>
+                        <button type="button" class="more-btn">자세히 보기</button>
+                        <p class="detail">암호와 부채널 분석 같은 보안 기초부터 차근차근 공부하고, 보안 전문 기업에서 일해 보고 싶습니다.
+
+                        </p>
+                    </div>
+                    <div class="card">
+                        <p class="tag">End-to-End 기반 자율주행</p>
+                        <h3>자율주행 개발</h3>
+                        <p>카메라 입력부터 주행 제어까지 하나의 인공 신경망 모델로 처리하는 E2E 자율주행에 관심이 있습니다.</p>
+                        <button type="button" class="more-btn">자세히 보기</button>
+                        <p class="detail">제대 후 연구실에서 자율주행을 제대로 공부해보고, 직접 E2E 모델을 만들고, 시연해보는 것이 목표입니다.</p>
+                    </div>
+                    <div class="card">
+                        <p class="tag">HTML · CSS · JavaScript</p>
+                        <h3>웹 프로그래밍</h3>
+                        <p>이번 학기에 처음 배운 웹 프로그래밍으로, 지금 이 사이트를 직접 만들었습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 공부 기록  -->
+        <section id="study" class="section study">
+            <div class="inner">
+                <h2 class="section-title"><span>STUDY LOG</span>공부 기록</h2>
+
+                <div class="tabs">
+                    <button type="button" class="tab-btn active" data-lang="all">전체</button>
+                    <button type="button" class="tab-btn" data-lang="c">C</button>
+                    <button type="button" class="tab-btn" data-lang="python">Python</button>
+                    <button type="button" class="tab-btn" data-lang="web">Web</button>
+                </div>
+
+                <!-- 3장: 목록 태그 -->
+                <ul class="study-list">
+                    <li data-lang="c">
+                        <h4>C 기초 문법</h4>
+                        <p>변수와 자료형, 조건문, 반복문, 배열까지 C 언어의 기본 문법을 익히고 교수님 스타일의 문제를 스스로 출제하고 풀어보면서 공부했습니다.</p>
+                    </li>
+                    <li data-lang="c">
+                        <h4>포인터와 메모리</h4>
+                        <p>포인터, 주소 연산, 동적 메모리 할당을 공부하면서 메모리가 실제로 어떻게 쓰이는지 이해하려고 노력했습니다.
+                             (특히 포인터 변수가 너무 어려웠습니다.)
+                        </p>
+                    </li>
+                    <li data-lang="c">
+                        <h4>함수와 구조체</h4>
+                        <p>함수로 코드를 기능별로 나누고, 구조체로 여러 데이터를 하나로 묶어 다루는 방법을 배웠습니다.</p>
+                    </li>
+                    <li data-lang="python">
+                        <h4>Python 기초</h4>
+                        <p>리스트, 딕셔너리, 함수, 파일 입출력 등 Python의 기본기를 다졌습니다.</p>
+                    </li>
+                    <li data-lang="python">
+                        <h4>Python으로 Quine-McCluskey 알고리즘 구현</h4>
+                        <p>지금까지 배운 파이썬 개념들로 프로그램을 직접 만들어 봤습니다.</p>
+                    </li>
+                    <li data-lang="web">
+                        <h4>HTML5 태그와 문서 구조</h4>
+                        <p>글자, 목록, 테이블, 미디어 태그와 header, nav, section 같은 구조화 태그로 웹 페이지의 뼈대를 만드는 법을 배웠습니다.</p>
+                    </li>
+                    <li data-lang="web">
+                        <h4>CSS3 선택자와 레이아웃</h4>
+                        <p>선택자, 박스 모델, float를 이용한 수평 정렬, 미디어 쿼리를 이용한 반응형 웹까지 배웠습니다.</p>
+                    </li>
+                    <li data-lang="web">
+                        <h4>자바스크립트와 DOM</h4>
+                        <p>변수, 조건문, 반복문, 함수 같은 기본 문법과 문서 객체를 선택하고 조작하는 방법, 이벤트 처리를 배웠습니다.</p>
+                    </li>
+                </ul>
+
+                <!-- 3장: 테이블 태그 -->
+                <h3 class="sub-title">이 사이트에 사용한 수업 내용</h3>
+                <table class="skill-table">
+                    <thead>
+                        <tr><th>챕터</th><th>배운 내용</th><th>이 사이트에서 사용한 곳</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>3장</td><td>목록, 테이블 태그</td><td>공부 기록 목록, 이 표</td></tr>
+                        <tr><td>4장</td><td>입력 양식, 구조화 태그</td><td>header·nav·section·footer, 방명록 폼</td></tr>
+                        <tr><td>5장</td><td>CSS3 선택자</td><td>속성 선택자, :hover, :focus, :last-child</td></tr>
+                        <tr><td>6장</td><td>CSS3 속성</td><td>float, position, 그림자, 그레이디언트</td></tr>
+                        <tr><td>7장</td><td>레이아웃</td><td>margin: 0 auto 중앙 정렬, 글자 생략</td></tr>
+                        <tr><td>8장</td><td>반응형 웹</td><td>viewport, 미디어 쿼리, 모바일 메뉴</td></tr>
+                        <tr><td>9~10장</td><td>자바스크립트, DOM</td><td>다크 모드, 필터, 방명록, 맨 위로 버튼</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 로드맵 -->
+        <section id="roadmap" class="section">
+            <div class="inner">
+                <h2 class="section-title"><span>ROADMAP</span>앞으로의 계획</h2>
+                <ol class="roadmap">
+                    <li class="now">
+                        <p class="when">1학년</p>
+                        <p>C, Python, 웹 프로그래밍으로 프로그래밍 기초 다지기</p>
+                    </li>
+                    <li>
+                        <p class="when">군 복무</p>
+                        <p>토익과 관련된 영어 공부와 취업과 관련된 자격증 준비하기</p>
+                    </li>
+                    <li>
+                        <p class="when">2학년 복학</p>
+                        <p>자료구조, 네트워크 등 전공 과목 열심히 공부하기, Lab실에 들어가서 자율주행 연구 진행하기</p>
+                    </li>
+                    <li>
+                        <p class="when">3학년, 4학년</p>
+                        <p>열심히 공부하기</p>
+                    </li>
+                    <li>
+                        <p class="when">졸업 후</p>
+                        <p>보안 또는 자율주행 분야의 엔지니어로 일하기 or 공기업 들어가기..</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 방명록 -->
+        <section id="guestbook" class="section guestbook">
+            <div class="inner">
+                <h2 class="section-title"><span>GUESTBOOK</span>방명록</h2>
+                <div class="guest-wrap">
+                    <form id="guest-form" class="guest-form">
+                        <label for="guest-name">이름</label>
+                        <input type="text" id="guest-name" maxlength="10" placeholder="이름을 입력하세요">
+                        <label for="guest-text">남길 말</label>
+                        <textarea id="guest-text" maxlength="100" placeholder="응원 한마디 남겨 주세요!"></textarea>
+                        <button type="submit" class="submit-btn">남기기</button>
+                        <p id="form-msg" class="form-msg"></p>
+                    </form>
+                    <ul id="guest-list" class="guest-list">
+                        <li><strong>현우</strong><p>첫 번째 방명록입니다. 방문해 주셔서 감사합니다!</p></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 정현우 · <a href="https://github.com/xuanyuo">GitHub</a></p>
+    </footer>
+
+    <button type="button" id="top-btn" class="top-btn">↑</button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
